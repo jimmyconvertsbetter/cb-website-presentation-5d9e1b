@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>ConvertsBetter · Website Presentation (Call #2) Walkthrough</title>
+  <style>
+    :root {
+      --paper: #f5f3ee;
+      --bar-bg: #fbf9f4;
+      --surface: #fffdfa;
+      --line: #dfd9cc;
+      --line-strong: #c8c1b2;
+      --ink: #171716;
+      --muted: #4d4941;
+      --forest: #2f5a2b;
+      --forest-dark: #21421e;
+      --forest-pale: #ebf5e7;
+      --forest-border: #a8cba0;
+      --amber-bg: #fef9c3;
+      --amber-border: #eab308;
+      --quote-bg: #fffbeb;
+      --quote-border: #d97706;
+      --danger: #b3261e;
+      --danger-pale: #fef2f2;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Geist", "Segoe UI Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Multi-Client Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bar-bg);
+      border-bottom: 2px solid var(--line);
+      box-shadow: 0 4px 16px rgba(23, 23, 22, 0.06);
+      padding: 12px 24px;
+    }
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--forest);
+      color: #f7d27a;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+    .brand-title-wrap {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+    .brand-title {
+      font-size: 17.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .brand-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Client Entry & Dropdown Controls */
+    .client-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex: 1;
+      justify-content: flex-end;
+    }
+    .client-add-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .client-input {
+      background: #fff;
+      border: 1.5px solid var(--line-strong);
+      border-radius: 9px;
+      padding: 8px 13px;
+      font-size: 15px;
+      color: var(--ink);
+      width: 230px;
+      outline: none;
+    }
+    .client-input:focus {
+      border-color: var(--forest);
+      box-shadow: 0 0 0 3px rgba(47, 90, 43, 0.15);
+    }
+    .btn-save-client {
+      background: var(--forest);
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-save-client:hover { background: var(--forest-dark); }
+
+    .client-select-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1.5px solid var(--forest);
+      border-radius: 10px;
+      padding: 4px 8px 4px 12px;
+    }
+    .client-select-label {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--forest-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    .client-select {
+      border: none;
+      background: transparent;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+      padding: 4px 6px;
+      min-width: 200px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .btn-small {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-small:hover {
+      background: #efece4;
+      color: var(--ink);
+    }
+    .btn-small.danger:hover {
+      background: var(--danger-pale);
+      border-color: #f5b5b2;
+      color: var(--danger);
+    }
+
+    /* Main Content Container */
+    .main-wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 20px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Active Client Status Banner */
+    .active-client-banner {
+      background: linear-gradient(90deg, #fef3c7 0%, #fefce8 70%, #fffdfa 100%);
+      border: 2px solid var(--amber-border);
+      border-radius: 13px;
+      padding: 13px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .active-client-name {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .active-client-progress {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--forest-dark);
+      background: var(--forest-pale);
+      border: 1.5px solid var(--forest-border);
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    /* Stage Cards */
+    .stage-card {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 4px 14px rgba(23, 23, 22, 0.04);
+      overflow: hidden;
+      transition: border-color 0.15s ease;
+    }
+    .stage-card.done {
+      border-color: var(--forest);
+      box-shadow: 0 4px 14px rgba(47, 90, 43, 0.09);
+    }
+
+    .stage-hdr {
+      background: #faf7ef;
+      border-bottom: 1px solid var(--line);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .stage-card.done .stage-hdr {
+      background: var(--forest-pale);
+      border-bottom-color: var(--forest-border);
+    }
+    .stage-hdr-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .stage-check {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--forest);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .stage-title {
+      margin: 0;
+      font-size: 18.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .stage-badge {
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #eeeae0;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .stage-card.done .stage-badge {
+      background: var(--forest);
+      color: #fff;
+    }
+
+    .stage-intro {
+      margin: 0;
+      padding: 12px 20px 0;
+      font-size: 15.5px;
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    .items-list {
+      padding: 14px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      padding: 13px 16px;
+      border: 1.5px solid var(--line);
+      border-radius: 11px;
+      background: #fff;
+      cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .check-row:hover {
+      border-color: var(--line-strong);
+      background: #fcfbf7;
+    }
+    .check-row.checked {
+      background: var(--forest-pale);
+      border-color: var(--forest-border);
+    }
+    .item-checkbox {
+      width: 21px;
+      height: 21px;
+      margin-top: 2px;
+      accent-color: var(--forest);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .item-content {
+      flex: 1;
+      font-size: 16px;
+      line-height: 1.54;
+      color: var(--ink);
+    }
+    .item-head {
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .check-row.checked .item-head {
+      color: var(--forest-dark);
+    }
+    .item-bullets {
+      margin: 6px 0 0 18px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .spoken-quote {
+      margin-top: 8px;
+      background: var(--quote-bg);
+      border: 1.5px solid #f3d286;
+      border-left: 5px solid var(--quote-border);
+      border-radius: 9px;
+      padding: 10px 14px;
+      font-size: 15.5px;
+      font-style: italic;
+      color: var(--ink);
+    }
+
+    code {
+      background: rgba(0, 0, 0, 0.06);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 14.5px;
+    }
+    a.ext-link {
+      color: var(--forest-dark);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-left">
+        <span class="brand-icon">↗</span>
+        <div class="brand-title-wrap">
+          <span class="brand-title">Website Presentation (Call #2) Walkthrough</span>
+          <span class="brand-sub">convertsbetter.com · Tick Off Every Stage Per Client</span>
+        </div>
+      </div>
+
+      <div class="client-bar">
+        <div class="client-add-group">
+          <input
+            id="newClientInput"
+            class="client-input"
+            type="text"
+            placeholder="Enter client name..."
+            onkeydown="if(event.key==='Enter'){event.preventDefault();saveNewClient();}"
+          />
+          <button class="btn-save-client" onclick="saveNewClient()">Save</button>
+        </div>
+
+        <div class="client-select-group">
+          <span class="client-select-label">Client:</span>
+          <select id="clientDropdown" class="client-select" onchange="switchClient(this.value)"></select>
+        </div>
+
+        <button class="btn-small" onclick="resetCurrentClientTicks()" title="Clear all checkboxes for this client">↺ Clear Ticks</button>
+        <button id="deleteClientBtn" class="btn-small danger" onclick="deleteCurrentClient()" title="Remove selected client from dropdown">✕ Remove</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <div class="active-client-banner">
+      <div id="activeClientLabel" class="active-client-name">Checklist Ready — Enter a client name above and press Save</div>
+      <div id="activeProgressPill" class="active-client-progress">0 / 5 Stages Complete</div>
+    </div>
+
+    <div id="stagesContainer" style="display:flex;flex-direction:column;gap:18px;"></div>
+
+    <div style="background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:13px 18px;font-size:15px;color:var(--muted);">
+      <strong style="color:var(--ink);">Live Example Recording (If You Want to Watch One First):</strong>
+      John Walsh — Boston Wheel &amp; Tire (<code>2. Website Presentation</code>, Dec 17):
+      <a class="ext-link" href="https://drive.google.com/file/d/1tdMKUeUkXGrwegCdj95TwAVGdSda3bLi/view" target="_blank">Watch Video Recording ↗</a>
+      ·
+      <a class="ext-link" href="https://docs.google.com/document/d/1uuT-mKPvyx6Gl0igdJGZoNREXYx4hpUdHAQGkolGTB0/edit" target="_blank">Google Meet Transcript ↗</a>
+    </div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "cb_call2_walkthrough_clients_v1";
+
+    const STAGES = [
+      {
+        id: "stage1",
+        title: "1. 10-Minute Pre-Call Check (Before Joining)",
+        intro: "",
+        items: [
+          {
+            id: "s1_lights",
+            head: "1. Check 3 Green Lights First:",
+            bullets: [
+              "<strong>SEO QC:</strong> Confirm <strong>Rod</strong> has approved the staged website build.",
+              "<strong>A2P Business Texting (<code>Hard Rule</code>):</strong> Check in <code>Engine</code> / Cockpit if their business automation phone number is <strong>Approved</strong>. <strong>Never push a site live to their real domain until A2P is green</strong> <em>(if A2P is still waiting, you still present the full site, take any 1-pass tweaks, and book Call #3 Go-Live 48–72 hours out)</em>.",
+              "<strong>Office Email Safety:</strong> Google Workspace &amp; Microsoft 365 are 100% safe for 1-Button Domain Connect (email routing locks automatically). If they use custom <strong>HostGator cPanel</strong> email, verify <strong>Fatih</strong> has prepped their email records before touching DNS—and remind them <strong>not</strong> to cancel old hosting yet."
+            ]
+          },
+          {
+            id: "s1_clickthrough",
+            head: "2. Click Through Their Staged Website Yourself (3 Mins):",
+            text: "Check the homepage top banner, 2–3 core service pages, 1–2 surrounding city pages, and click their booking link out (<code>Mindbody</code>, <code>JaneApp</code>, <code>Calendly</code>, etc.) so nothing surprises you live."
+          },
+          {
+            id: "s1_notes",
+            head: "3. Skim Their Recent Dashboard Chat / Notes:",
+            text: "Check any specific promises (e.g., forwarding to an <code>800</code> number, a tax savings guarantee, or a specific service page) so you can point straight to them right away."
+          },
+          {
+            id: "s1_tab_record",
+            head: "4. Single-Tab Screen Share & Recording:",
+            text: "Have <strong>only</strong> their staged website tab and <a class='ext-link' href='https://clients.convertsbetter.com' target='_blank' onclick='event.stopPropagation()'>https://clients.convertsbetter.com</a> open to share (never share your full desktop or other clients' tabs), and confirm Google Meet says <strong><code>Meet will record</code></strong> + <strong><code>This video call is being transcribed</code></strong> when joining."
+          }
+        ]
+      },
+      {
+        id: "stage2",
+        title: "2. Live Tour (~10–15 Mins — Lead the Tour, Don't Ask \"What Do You Think?\")",
+        intro: "Never show the screen silently and ask \"What do you think? Anything you want to change?\"—walk them calmly through why each part makes them money:",
+        items: [
+          {
+            id: "s2_hero",
+            head: "1. Homepage Above the Fold (Locked to Convert Visitors in 3 Seconds):",
+            bullets: [
+              "Point out their <code>#1</code> service + <code>#1</code> city headline, exact 1-to-1 Google Business Name/Address/Hours, real clickable Google reviews, and the fast right-hand lead form.",
+              "Remind them how the phone number works: every call to the site's automation number forwards instantly to their main office or <code>800</code> number so their phones ring the exact same way, while missed/busy calls get an automatic text-back.",
+              "Highlight any guarantees, warranties, or offers featured front and center."
+            ]
+          },
+          {
+            id: "s2_pages",
+            head: "2. 2–3 Service Pages, City Pages & Clean Booking Buttons:",
+            text: "Click through 2–3 core money-maker service pages (showing the structured price/trust tables built for Google AI &amp; ChatGPT), surrounding suburb pages, and clean buttons linking straight out to their booking/checkout flow so the site loads in <code>~0.4</code> seconds."
+          },
+          {
+            id: "s2_portal",
+            head: "3. Client Dashboard (https://clients.convertsbetter.com):",
+            text: "Show them the <strong><code>Chat</code></strong> tab and the 1-click <strong><code>Request Review</code></strong> button for happy customers."
+          }
+        ]
+      },
+      {
+        id: "stage3",
+        title: "3. Hold the 3 Guardrails Calmly If They Ask for Edits",
+        intro: "",
+        items: [
+          {
+            id: "s3_tweaks",
+            head: "Cap Tweaks to 1 Small Pass (Brand Colors, Photos, Facts & Below-the-Fold Only):",
+            text: "If they ask to redesign the top banner or add sliders, say calmly:",
+            quote: "“Happy to adjust your brand colors or fix any factual detail in one quick pass! On the layout and headlines above the fold, I have to protect your results—this exact layout is engineered to convert local visitors in the first 3 seconds and rank on Google Maps and ChatGPT. Let's adjust that color/fact in one quick pass and get your leads flowing!”"
+          },
+          {
+            id: "s3_scripts",
+            head: "No Third-Party Calculator or Widget Script Embeds:",
+            text: "Outside <code>&lt;script&gt;</code> embeds slow load speed, break mobile layouts, and hurt rankings—offer a <strong>clean text or button link out</strong> on that service page instead."
+          },
+          {
+            id: "s3_shopify",
+            head: "No Shopify / Online Store Management:",
+            text: "Keep online merch/product shops separate with a clean link out."
+          }
+        ]
+      },
+      {
+        id: "stage4a",
+        groupStage: "stage4",
+        title: "4A. Close Path A — Zero Edits Needed + A2P Texting Is Green + Domain Login Ready (Go Live Right Now!)",
+        intro: "Use Path A when they love the site as-is, A2P texting is green, and their domain login is ready (otherwise use Path B below):",
+        items: [
+          {
+            id: "s4a_email",
+            head: "1. Reassure Office Email Safety First:",
+            quote: "“Your @company.com office email will NOT skip a beat—our system pre-locks all your email routing settings so only your website pages point to our fast server while your email stays 100% untouched.”"
+          },
+          {
+            id: "s4a_connect",
+            head: "2. Connect the Domain:",
+            text: "Walk them through <strong>1-Button Domain Connect</strong> inside <a class='ext-link' href='https://clients.convertsbetter.com' target='_blank' onclick='event.stopPropagation()'>https://clients.convertsbetter.com</a> (or guide them one click at a time in GoDaddy on screen share)."
+          },
+          {
+            id: "s4a_verify",
+            head: "3. Verify Live HTTPS Site, Portal Chat Rule & Video Scripts:",
+            text: "Confirm the live <code>HTTPS</code> site loads cleanly <em>(monthly billing begins once the live domain connects)</em>, remind them <strong>100% of updates/questions now go in <code>clients.convertsbetter.com</code> Chat</strong>, and remind them to watch for their <strong>two 60-second video scripts</strong>."
+          }
+        ]
+      },
+      {
+        id: "stage4b",
+        groupStage: "stage4",
+        title: "4B. Close Path B — 1 Small Round of Tweaks Needed OR Waiting on A2P Approval (or Missing GoDaddy Login)",
+        intro: "Use Path B when 1 small tweak pass is requested, A2P is still pending, or they need to grab their GoDaddy login:",
+        items: [
+          {
+            id: "s4b_list",
+            head: "1. Capture the Entire Single Tweak List:",
+            text: "Capture the <strong>entire single list</strong> of color/factual tweaks right on the call (put internal build notes inside <code>Manager Controls -&gt; Private team build notes</code>, never in <code>Anything Extra</code>)."
+          },
+          {
+            id: "s4b_book",
+            head: "2. Book Call #3 in the Exact Same Google Meet Room:",
+            text: "Scroll to <strong><code>Schedule Next Call (Same Google Meet Room)</code></strong> -&gt; select the <strong><code>3. Go Live &amp; DNS</code></strong> tab -&gt; click <strong><code>Client Time</code></strong> (or <code>London</code> / <code>Custom time</code>) -&gt; pick an open slot <strong>48–72 hours out</strong> -&gt; click <strong><code>Move Meet</code></strong> so Call #3 reuses the <strong>exact same Google Meet room</strong> <em>(backup link: <a class='ext-link' href='https://convertsbettermeet.com/2' target='_blank' onclick='event.stopPropagation()'>https://convertsbettermeet.com/2</a>)</em>."
+          },
+          {
+            id: "s4b_remind",
+            head: "3. Set Launch Day Expectation:",
+            text: "Remind them <strong>Call #3 is Launch Day</strong>, so have their GoDaddy/domain login handy."
+          }
+        ]
+      },
+      {
+        id: "stage5",
+        title: "5. Post-Call Wrap-Up (60 Seconds)",
+        intro: "",
+        items: [
+          {
+            id: "s5_end",
+            head: "1. End Meeting Cleanly:",
+            text: "Click <strong>\"End meeting for all\"</strong> on Google Meet."
+          },
+          {
+            id: "s5_upload",
+            head: "2. Upload Recording & Save Tweak List:",
+            text: "Upload the Call #2 recording and save the exact tweak list for tech right away."
+          }
+        ]
+      }
+    ];
+
+    function loadStore() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.clients)) return parsed;
+        }
+      } catch (e) {}
+      return {
+        activeId: "__default__",
+        defaultChecks: {},
+        clients: []
+      };
+    }
+
+    let store = loadStore();
+
+    function saveStore() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+      } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getActiveChecks() {
+      if (store.activeId === "__default__") {
+        if (!store.defaultChecks) store.defaultChecks = {};
+        return store.defaultChecks;
+      }
+      const c = store.clients.find(x => x.id === store.activeId);
+      if (!c) {
+        store.activeId = store.clients.length ? store.clients[0].id : "__default__";
+        return getActiveChecks();
+      }
+      if (!c.checks) c.checks = {};
+      return c.checks;
+    }
+
+    function isStageDone(stage, checks) {
+      return stage.items.every(it => !!checks[it.id]);
+    }
+
+    function countCompletedLogicalStages(checks) {
+      const s1 = isStageDone(STAGES[0], checks) ? 1 : 0;
+      const s2 = isStageDone(STAGES[1], checks) ? 1 : 0;
+      const s3 = isStageDone(STAGES[2], checks) ? 1 : 0;
+      const s4 = (isStageDone(STAGES[3], checks) || isStageDone(STAGES[4], checks)) ? 1 : 0;
+      const s5 = isStageDone(STAGES[5], checks) ? 1 : 0;
+      return s1 + s2 + s3 + s4 + s5;
+    }
+
+    function saveNewClient() {
+      const inp = document.getElementById("newClientInput");
+      const name = (inp.value || "").trim();
+      if (!name) {
+        inp.focus();
+        return;
+      }
+      const existing = store.clients.find(c => c.name.toLowerCase() === name.toLowerCase());
+      if (existing) {
+        store.activeId = existing.id;
+        inp.value = "";
+        saveStore();
+        render();
+        return;
+      }
+      const carryChecks = (store.clients.length === 0 && store.activeId === "__default__" && Object.keys(store.defaultChecks || {}).length > 0)
+        ? Object.assign({}, store.defaultChecks)
+        : {};
+      if (Object.keys(carryChecks).length > 0) {
+        store.defaultChecks = {};
+      }
+      const newId = "cli_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+      store.clients.push({
+        id: newId,
+        name: name,
+        checks: carryChecks
+      });
+      store.activeId = newId;
+      inp.value = "";
+      saveStore();
+      render();
+    }
+
+    function switchClient(id) {
+      store.activeId = id;
+      saveStore();
+      render();
+    }
+
+    function toggleItem(itemId, ev) {
+      if (ev) ev.stopPropagation();
+      const checks = getActiveChecks();
+      checks[itemId] = !checks[itemId];
+      saveStore();
+      render();
+    }
+
+    function toggleWholeStage(stageId, ev) {
+      if (ev) ev.stopPropagation();
+      const stage = STAGES.find(s => s.id === stageId);
+      if (!stage) return;
+      const checks = getActiveChecks();
+      const targetVal = !isStageDone(stage, checks);
+      stage.items.forEach(it => {
+        checks[it.id] = targetVal;
+      });
+      saveStore();
+      render();
+    }
+
+    function resetCurrentClientTicks() {
+      const checks = getActiveChecks();
+      if (Object.keys(checks).filter(k => checks[k]).length === 0) return;
+      const activeClient = store.clients.find(c => c.id === store.activeId);
+      const label = activeClient ? activeClient.name : "this checklist";
+      if (!confirm(`Clear all ticked checkboxes for ${label}?`)) return;
+      if (store.activeId === "__default__") {
+        store.defaultChecks = {};
+      } else if (activeClient) {
+        activeClient.checks = {};
+      }
+      saveStore();
+      render();
+    }
+
+    function deleteCurrentClient() {
+      if (store.activeId === "__default__") return;
+      const idx = store.clients.findIndex(c => c.id === store.activeId);
+      if (idx === -1) return;
+      const name = store.clients[idx].name;
+      if (!confirm(`Remove "${name}" from your client dropdown?`)) return;
+      store.clients.splice(idx, 1);
+      store.activeId = store.clients.length ? store.clients[Math.max(0, idx - 1)].id : "__default__";
+      saveStore();
+      render();
+    }
+
+    function render() {
+      const checks = getActiveChecks();
+      const dd = document.getElementById("clientDropdown");
+
+      if (store.clients.length === 0) {
+        dd.innerHTML = `<option value="__default__">— No Clients Saved Yet —</option>`;
+      } else {
+        dd.innerHTML = store.clients.map(c => {
+          const doneStages = countCompletedLogicalStages(c.checks || {});
+          return `<option value="${esc(c.id)}" ${c.id === store.activeId ? "selected" : ""}>${esc(c.name)} (${doneStages}/5 Stages ✓)</option>`;
+        }).join("");
+        if (store.activeId === "__default__") {
+          store.activeId = store.clients[0].id;
+          saveStore();
+          return render();
+        }
+      }
+
+      document.getElementById("deleteClientBtn").style.display = store.clients.length > 0 ? "inline-block" : "none";
+
+      const activeClient = store.clients.find(c => c.id === store.activeId);
+      const stagesDone = countCompletedLogicalStages(checks);
+      const boxesDone = Object.keys(checks).filter(k => checks[k]).length;
+
+      document.getElementById("activeClientLabel").innerHTML = activeClient
+        ? `Active Client: <span style="color:var(--forest-dark);">${esc(activeClient.name)}</span>`
+        : `General Checklist <span style="font-weight:500;color:var(--muted);">(Type a client name above and click Save to add them to your dropdown)</span>`;
+
+      document.getElementById("activeProgressPill").textContent = `${stagesDone} / 5 Stages Complete · ${boxesDone} Ticked`;
+
+      document.getElementById("stagesContainer").innerHTML = STAGES.map(st => {
+        const done = isStageDone(st, checks);
+        const tickedInStage = st.items.filter(it => !!checks[it.id]).length;
+        return `
+          <section class="stage-card ${done ? "done" : ""}">
+            <div class="stage-hdr" onclick="toggleWholeStage('${st.id}', event)">
+              <div class="stage-hdr-left">
+                <input
+                  class="stage-check"
+                  type="checkbox"
+                  ${done ? "checked" : ""}
+                  onclick="toggleWholeStage('${st.id}', event)"
+                  title="Tick entire stage"
+                />
+                <h2 class="stage-title">${esc(st.title)}</h2>
+              </div>
+              <span class="stage-badge">${done ? "✓ Stage Complete" : `${tickedInStage} / ${st.items.length} Ticked`}</span>
+            </div>
+
+            ${st.intro ? `<p class="stage-intro">${esc(st.intro)}</p>` : ""}
+
+            <div class="items-list">
+              ${st.items.map(it => {
+                const isChecked = !!checks[it.id];
+                return `
+                  <div class="check-row ${isChecked ? "checked" : ""}" onclick="toggleItem('${it.id}', event)">
+                    <input
+                      class="item-checkbox"
+                      type="checkbox"
+                      ${isChecked ? "checked" : ""}
+                      onclick="toggleItem('${it.id}', event)"
+                    />
+                    <div class="item-content">
+                      <div class="item-head">${esc(it.head)}</div>
+                      ${it.text ? `<div style="margin-top:3px;">${it.text}</div>` : ""}
+                      ${it.bullets ? `<ul class="item-bullets">${it.bullets.map(b => `<li>${b}</li>`).join("")}</ul>` : ""}
+                      ${it.quote ? `<div class="spoken-quote">${esc(it.quote)}</div>` : ""}
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </section>
+        `;
+      }).join("");
+    }
+
+    render();
+  </script>
+</body>
+</html>
