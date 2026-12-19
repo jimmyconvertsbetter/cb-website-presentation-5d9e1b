@@ -244,8 +244,6 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      cursor: pointer;
-      user-select: none;
     }
     .stage-card.done .stage-hdr {
       background: var(--forest-pale);
@@ -255,13 +253,6 @@
       display: flex;
       align-items: center;
       gap: 12px;
-    }
-    .stage-check {
-      width: 22px;
-      height: 22px;
-      accent-color: var(--forest);
-      cursor: pointer;
-      flex-shrink: 0;
     }
     .stage-title {
       margin: 0;
@@ -750,15 +741,8 @@
         const tickedInStage = st.items.filter(it => !!checks[it.id]).length;
         return `
           <section class="stage-card ${done ? "done" : ""}">
-            <div class="stage-hdr" onclick="toggleWholeStage('${st.id}', event)">
+            <div class="stage-hdr">
               <div class="stage-hdr-left">
-                <input
-                  class="stage-check"
-                  type="checkbox"
-                  ${done ? "checked" : ""}
-                  onclick="toggleWholeStage('${st.id}', event)"
-                  title="Tick entire stage"
-                />
                 <h2 class="stage-title">${esc(st.title)}</h2>
               </div>
               <span class="stage-badge">${done ? "✓ Stage Complete" : `${tickedInStage} / ${st.items.length} Ticked`}</span>
